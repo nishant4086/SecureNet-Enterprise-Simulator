@@ -1,0 +1,841 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  --bg-card: rgba(17, 24, 39, 0.7);
+  
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(59, 130, 246, 0.2);
+  
+  --accent-cyan: #06b6d4;
+  --accent-blue: #2563eb;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
+  --accent-orange: #f97316;
+  --accent-yellow: #f59e0b;
+  --accent-purple: #8b5cf6;
+  
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.25s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-tertiary) transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Main Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 40%),
+    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.06) 0px, transparent 40%);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: rgba(10, 14, 23, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+  height: 60px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.5));
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--accent-green);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status-badge.alerting {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--accent-red);
+  animation: pulse-red 2s infinite;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.nav-tab:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.15);
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  grid-template-rows: calc(100vh - 60px);
+  overflow: hidden;
+  width: 100%;
+}
+
+.dashboard-sidebar {
+  background: rgba(17, 24, 39, 0.3);
+  border-right: 1px solid var(--border-color);
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(10, 14, 23, 0.1);
+  position: relative;
+}
+
+.dashboard-inspector {
+  background: rgba(17, 24, 39, 0.3);
+  border-left: 1px solid var(--border-color);
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.1rem;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-normal);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+}
+
+.card-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: -0.4rem;
+  margin-bottom: 0.85rem;
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+  width: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:disabled {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+}
+
+/* Form Elements */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.form-select, .form-input {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  width: 100%;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.form-select:focus, .form-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+}
+
+/* SVG Network Topology Styling */
+.network-canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #090e17;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.network-svg {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.network-link {
+  stroke: var(--bg-tertiary);
+  stroke-width: 1.5;
+  transition: var(--transition-normal);
+}
+
+.network-link.active-traffic {
+  stroke: var(--accent-cyan);
+  stroke-dasharray: 4, 4;
+  animation: dash 8s linear infinite;
+}
+
+.network-link.attack-traffic {
+  stroke: var(--accent-red);
+  stroke-width: 2.5;
+  stroke-dasharray: 5, 3;
+  animation: dash 4s linear infinite;
+}
+
+/* Cisco Symbols Styles */
+.cisco-icon-bg {
+  fill: #1e293b;
+  stroke: #475569;
+  stroke-width: 1.5;
+  transition: var(--transition-normal);
+}
+
+.node-group:hover .cisco-icon-bg {
+  stroke: var(--accent-cyan);
+  filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.4));
+}
+
+.node-group.selected .cisco-icon-bg {
+  stroke: var(--accent-cyan);
+  fill: rgba(6, 182, 212, 0.12);
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+}
+
+.node-group.state-alert .cisco-icon-bg {
+  stroke: var(--accent-red);
+  animation: node-flash-red 1s infinite alternate;
+}
+
+.node-label {
+  fill: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.node-sublabel {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-anchor: middle;
+}
+
+/* Tabbed Logs and CLI console */
+.console-tabs-header {
+  display: flex;
+  background: #0f172a;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.console-tab-buttons {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.console-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.console-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.console-tab-btn.active {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+
+/* Cisco IOS terminal styles */
+.cli-container {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  background: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #38bdf8;
+  padding: 0.75rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.cli-history {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  white-space: pre-wrap;
+}
+
+.cli-input-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.cli-prompt {
+  color: #34d399;
+  font-weight: 600;
+  user-select: none;
+}
+
+.cli-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  flex: 1;
+  caret-color: #38bdf8;
+}
+
+/* Animations */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes node-flash-red {
+  0% {
+    fill: rgba(239, 68, 68, 0.08);
+    stroke: var(--accent-red);
+  }
+  100% {
+    fill: rgba(239, 68, 68, 0.35);
+    stroke: #fca5a5;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.7));
+  }
+}
+
+/* Wireshark Console styles */
+.wireshark-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0b0f19;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.wireshark-toolbar {
+  padding: 0.4rem 1rem;
+  background: #111827;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wireshark-filter-input {
+  background: #030712;
+  border: 1px solid #374151;
+  color: #38bdf8;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  flex: 1;
+  font-family: var(--font-mono);
+  outline: none;
+  font-size: 0.75rem;
+}
+
+.wireshark-filter-input::placeholder {
+  color: #4b5563;
+}
+
+.wireshark-packet-list {
+  flex: 2;
+  overflow-y: auto;
+  border-bottom: 3px solid #111827;
+}
+
+.wireshark-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.wireshark-table th {
+  background: #111827;
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 0.35rem 0.5rem;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #374151;
+  z-index: 2;
+}
+
+.wireshark-table tr {
+  cursor: pointer;
+  border-bottom: 1px solid #111827;
+}
+
+.wireshark-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wireshark-table tr.selected {
+  background: #1d3557 !important;
+  color: #fff;
+}
+
+.wireshark-table td {
+  padding: 0.3rem 0.5rem;
+  white-space: nowrap;
+}
+
+/* Wireshark Packet Protocol Color Coding */
+.proto-tcp { background: #1e293b; color: #93c5fd; }
+.proto-udp { background: #14532d; color: #86efac; }
+.proto-smtp { background: #3b0764; color: #d8b4fe; }
+.proto-imap { background: #431407; color: #ffedd5; }
+.proto-tls { background: #1e1b4b; color: #c084fc; }
+.proto-arp { background: #7c2d12; color: #fed7aa; }
+.proto-icmp { background: #4c0519; color: #fda4af; }
+
+.wireshark-packet-details {
+  flex: 1;
+  overflow-y: auto;
+  background: #030712;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wireshark-detail-node {
+  border-left: 2px solid #374151;
+  padding-left: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.wireshark-detail-title {
+  font-weight: 600;
+  color: #38bdf8;
+  cursor: pointer;
+}
+
+.wireshark-detail-body {
+  margin-top: 0.15rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-left: 0.5rem;
+}
+
+/* Console Logger / Terminal */
+.console-container {
+  height: 200px;
+  background: #030712;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  color: #10b981;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.console-line {
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.console-line.info { color: #3b82f6; }
+.console-line.warn { color: #f59e0b; }
+.console-line.error { color: #ef4444; }
+.console-line.success { color: #10b981; }
+.console-line.time { color: #4b5563; }
+
+/* Dashboard Cards and Stats */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.stat-lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+}
+
+.security-score-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.security-score-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 6px solid var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent-green);
+  transition: var(--transition-normal);
+  background: rgba(16, 185, 129, 0.02);
+}
+
+.security-score-circle.score-medium {
+  color: var(--accent-orange);
+  background: rgba(249, 115, 22, 0.02);
+}
+
+.security-score-circle.score-low {
+  color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.02);
+}
+
+/* ACL Rule list styling */
+.acl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.acl-item {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.acl-badge {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.acl-permit { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+.acl-deny { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+
+/* Report Generator / Tutorial Styling */
+.report-content {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.report-header {
+  border-bottom: 2px solid var(--bg-tertiary);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.report-section {
+  margin-bottom: 1.75rem;
+}
+
+.report-section h3 {
+  color: var(--accent-cyan);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.8rem;
+}
+
+.report-table th, .report-table td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.report-table th {
+  background: var(--bg-secondary);
+}
+
+.alert-item {
+  border-left: 3px solid var(--accent-red);
+  background: rgba(239, 68, 68, 0.03);
+  padding: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 0 5px 5px 0;
+}
+
+.alert-title {
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 0.15rem;
+}
+
+/* Print Specifics */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .app-header, .dashboard-sidebar, .dashboard-inspector, .network-canvas-container, .console-tabs-header, .console-container, .cli-container {
+    display: none !important;
+  }
+  .dashboard-grid {
+    display: block !important;
+    height: auto !important;
+  }
+  .report-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .report-section h3 {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+  .report-table th, .report-table td {
+    border-color: #000 !important;
+  }
+}
